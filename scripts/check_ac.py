@@ -53,7 +53,10 @@ def main() -> int:
     tests = leer_tests(raiz)
     errores, avisos = [], []
 
-    for spec_md in sorted((raiz / "specs").glob("*/spec.md")):
+    for spec_md in sorted(
+        p for nombre in ("spec.md", "spec-ligera.md")
+        for p in (raiz / "specs").glob(f"*/{nombre}")
+    ):
         m = SPEC_DIR.match(spec_md.parent.name)
         if not m:  # _plantillas u otras carpetas
             continue
