@@ -12,6 +12,17 @@
 
 `python scripts/check_ac.py` → <salida>
 
+## Revisión independiente
+
+Subagente `revisor` (`docs/ia/revisor.md`, ADR 0001). Una fila por ronda.
+
+| Ronda | Veredicto | Bloqueantes | Qué se corrigió |
+| --- | --- | --- | --- |
+| 1 | NO APTO | <resumen> | <cambio> |
+| 2 | APTO | — | — |
+
+Hallazgos que el CI no habría detectado: <lista, o "ninguno">.
+
 ## Comandos ejecutados
 
 | Comando | Resultado |
