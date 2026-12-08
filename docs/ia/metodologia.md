@@ -27,7 +27,9 @@ flowchart LR
     R2 -- cambios --> P
     R2 -- aprobado --> T[Tareas]
     T --> I[Implementación]
-    I --> V[Verificación]
+    I --> RV{Revisor<br/>independiente}
+    RV -- no apto --> I
+    RV -- apto --> V[Verificación]
     V -- falla --> I
     V -- pasa --> F[Entrega]
 ```
@@ -41,6 +43,8 @@ flowchart LR
 **Segunda revisión.** El autor valida el enfoque técnico. Evita que el agente elija por su cuenta una arquitectura o una librería que contradiga decisiones previas.
 
 **Tareas.** El plan se divide en pasos pequeños, cada uno abordable en una sola sesión de trabajo y asociado a los criterios que cubre. Las tareas pequeñas reducen el riesgo de que el agente pierda el hilo en cambios grandes, y dejan constancia de por dónde va el trabajo.
+
+**Revisión independiente.** Al terminar la implementación, un segundo agente que no ha escrito el código lo compara con la especificación aprobada y con las reglas del proyecto. Se describe más abajo.
 
 **Implementación y verificación.** El agente implementa tarea a tarea. Una funcionalidad solo se da por terminada cuando cada criterio de aceptación tiene al menos un test que lo comprueba y pasa, y todas las comprobaciones automáticas están en verde. El cierre queda documentado en un informe de verificación que recoge qué test cubre cada criterio, qué comandos se ejecutaron y con qué resultado.
 
@@ -91,6 +95,14 @@ Estas comprobaciones se ejecutan en dos momentos: antes de cada commit en el equ
 
 Cada funcionalidad se desarrolla en su propia rama y se incorpora a la rama principal mediante una *pull request*. La rama principal está protegida: no admite cambios si la integración continua no está en verde. Así ningún código generado llega a la versión estable sin haber pasado todas las comprobaciones, y cada funcionalidad queda revisable en un único lugar.
 
+## Un solo agente y un revisor independiente
+
+Una práctica habitual en el desarrollo con agentes es repartir el trabajo entre varios agentes especializados (quien escribe la especificación, quien implementa, quien prueba, quien revisa) coordinados por un orquestador. Se valoró y se descartó para este proyecto. La experiencia publicada durante 2025 y 2026 coincide en que los equipos de agentes rinden cuando el trabajo se puede repartir en tareas independientes y paralelas, pero en un desarrollo secuencial, como el de una funcionalidad tras otra, multiplican el consumo de tokens y pierden información en cada traspaso entre agentes. Además, varios de esos papeles ya están cubiertos: el autor revisa la especificación y el plan, y la integración continua ejecuta los tests.
+
+Lo que no estaba cubierto es otra cosa: el agente que escribe el código es también el que decide si cumple los criterios de aceptación, y la integración continua solo comprueba que cada criterio tiene un test, no que ese test compruebe lo que dice el criterio. Para ese hueco se incorpora un único papel adicional, el **revisor independiente**. Al terminar la implementación, un segundo agente, que empieza sin el contexto ni el razonamiento del que programó, lee la especificación, la constitución y los cambios, y emite un veredicto con los fallos encontrados, citando fichero y línea. No modifica nada. Si encuentra fallos que bloquean, el agente principal los corrige y se repite la revisión; si tras dos rondas sigue habiendo desacuerdo, decide el autor.
+
+El papel se define en un único documento que las herramientas cargan como subagente, de modo que se mantiene la independencia de la herramienta. Cada revisión queda registrada en el informe de verificación, incluidos los fallos que la integración continua no habría detectado. Esos datos permitirán valorar, tras las primeras especificaciones, si el revisor compensa su coste.
+
 ## Memoria del proyecto
 
 Como los agentes no recuerdan sesiones anteriores, la continuidad del trabajo depende de lo que queda escrito en el repositorio. Funciona como una memoria compartida por todos los agentes:
@@ -116,4 +128,4 @@ Durante el desarrollo se lleva un registro de cómo se ha usado la IA: qué se p
 
 La metodología no se da por buena de antemano. La primera especificación del proyecto es un **esqueleto de extremo a extremo**: un endpoint con lugares de prueba y un mapa que los muestra. Su objetivo no es aportar funcionalidad, sino comprobar que el flujo completo funciona: especificación, revisiones, contrato de API, puertas de calidad y trabajo de los tres agentes.
 
-Tras esa primera iteración se revisará qué partes del proceso sobran o faltan. Dos evoluciones previstas son la incorporación de agentes con papeles diferenciados, empezando por un verificador independiente que compruebe los criterios de aceptación sin haber escrito el código, y un registro compartido de lecciones aprendidas que los agentes consulten y amplíen.
+Tras esa primera iteración se revisará qué partes del proceso sobran o faltan. Una evolución prevista es un registro compartido de lecciones aprendidas que los agentes consulten y amplíen. La utilidad del revisor independiente también se evaluará con los datos de esas primeras especificaciones.

@@ -21,7 +21,7 @@ Una carpeta por funcionalidad, `NNN-nombre-corto/`, numerada con tres dígitos y
 
 **Spec completa o ligera.** La completa (`spec.md` + `plan.md`) es para funcionalidades y para cualquier cambio en el modelo de datos, el contrato de API, una regla de negocio o más de una pantalla. La ligera (`spec-ligera.md`, sin plan) es para cambios pequeños y acotados.
 
-**Ciclo (HAR-05):** spec → revisión humana → plan → revisión humana → tareas → implementación → verificación.
+**Ciclo (HAR-05):** spec → revisión humana → plan → revisión humana → tareas → implementación → revisión independiente (ADR 0001) → verificación.
 
 **Ramas y PR.** Cada spec se trabaja en su rama (`001-esqueleto`) y entra en `main` por pull request. `main` está protegida: no se fusiona sin el CI en verde.
 
