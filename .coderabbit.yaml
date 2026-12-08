@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Revisión automática de cada PR con CodeRabbit (ADR 0002). Complementa al
+# revisor independiente (ADR 0001): este revisa el PR en GitHub; aquel, la spec
+# en local antes del PR. No es un check obligatorio: el CI sigue mandando.
+language: es-ES
+tone_instructions: "Directo y breve, en castellano. Cita la regla de la constitución o el ID del registro de decisiones cuando aplique."
+early_access: false
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  review_status: true
+  collapse_walkthrough: true
+  sequence_diagrams: false
+  poem: false
+  in_progress_fortune: false
+  suggested_reviewers: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches: [".*"]
+  path_filters:
+    - "!design/**"
+    - "!docs/registro-decisiones.md"
+    - "!**/migrations/**"
+  path_instructions:
+    - path: "**"
+      instructions: |
+        Senda sigue Spec-Driven Development: lee AGENTS.md y docs/constitucion.md.
+        Si el PR pertenece a una spec (rama NNN-nombre), compara el cambio con specs/NNN-nombre/spec.md:
+        nada fuera del alcance, y cada acceptance criterion cubierto por un test con la etiqueta NNN/AC-NN
+        que compruebe de verdad el Then. Señala tests marcados como skip, reglas de lint desactivadas y secretos.
+    - path: "backend/**/*.py"
+      instructions: |
+        Django + GeoDjango + DRF (ver backend/AGENTS.md). Identificadores en castellano sin tildes.
+        Datos importados de OSM y datos aportados por usuarios en modelos separados (constitución).
+        Todo endpoint documentado en OpenAPI con drf-spectacular. Nada con aportaciones de la comunidad
+        se borra en cascada. Ningún dato que identifique a menores.
+    - path: "frontend/**"
+      instructions: |
+        React + Vite + TypeScript + OpenLayers (ver frontend/AGENTS.md). Ningún texto de interfaz escrito
+        a mano: todo pasa por i18n con es, ca y en. Valores de diseño solo desde src/styles/tokens.css.
+        Estrellas ámbar siempre con su valor numérico. Accesibilidad: objetivos táctiles de 44 px y contraste AA.
+    - path: "specs/**/*.md"
+      instructions: |
+        Acceptance criteria en formato Given/When/Then, numerados AC-NN y comprobables. Señala criterios
+        vagos o que no se puedan convertir en un test.
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: "Conventional Commits en castellano (feat:, fix:, docs:, chore:, test:), con la spec entre paréntesis si la hay, p. ej. feat(001): ..."
+  tools:
+    ruff:
+      enabled: true
+    eslint:
+      enabled: true
+    gitleaks:
+      enabled: true
+    actionlint:
+      enabled: true
+    hadolint:
+      enabled: true
+    markdownlint:
+      enabled: false
+    languagetool:
+      enabled: false
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "AGENTS.md"
+      - "backend/AGENTS.md"
+      - "frontend/AGENTS.md"
+      - "docs/constitucion.md"
