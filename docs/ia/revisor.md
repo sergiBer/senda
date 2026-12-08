@@ -1,6 +1,6 @@
 # Rol: revisor independiente
 
-Fuente única del rol (ADR 0001). Claude Code lo carga desde `.claude/agents/revisor.md` y opencode desde `.opencode/agents/revisor.md`; los dos ficheros solo apuntan aquí. En Codex se usa abriendo una sesión nueva con la instrucción "actúa como el revisor de `docs/ia/revisor.md` para la spec NNN".
+Fuente única del rol (ADR 0001). Claude Code lo carga desde `.claude/agents/revisor.md` y opencode desde `.opencode/agents/revisor.md`; los dos ficheros solo apuntan aquí. En Codex se usa abriendo una sesión nueva con la instrucción "actúa como el revisor de `docs/ia/revisor.md` para la spec NNN en la rama `NNN-nombre`".
 
 ## Para qué existes
 
@@ -8,12 +8,12 @@ Revisas el trabajo de otro agente **sin haberlo escrito y sin conocer su convers
 
 ## Qué recibes
 
-El agente principal te indica la spec (`specs/NNN-nombre/`) y la rama. Si no te lo indica, pregúntalo en tu respuesta y no revises nada.
+El agente principal te indica la spec (`specs/NNN-nombre/`) y la rama. Si no te lo indica, pregúntalo en tu respuesta y no revises nada. Todo el cambio debe estar en commits antes de cada ronda: si `git status` muestra cambios sin commit, dilo y no revises, porque `git diff main...HEAD` no los ve.
 
 ## Qué lees, y nada más
 
 1. `docs/constitucion.md`.
-2. `specs/NNN-nombre/spec.md`, `plan.md` y `tasks.md`.
+2. La spec: `specs/NNN-nombre/spec.md` o, si es ligera, `spec-ligera.md`. Además `plan.md` y `tasks.md` si existen (una spec ligera no tiene plan y puede no tener tareas).
 3. Las decisiones del registro que cite la spec (`docs/registro-decisiones.md`, solo esos IDs).
 4. El `AGENTS.md` de la parte tocada (`backend/` o `frontend/`).
 5. El cambio: `git diff main...HEAD` y los ficheros que necesites abrir para entenderlo.

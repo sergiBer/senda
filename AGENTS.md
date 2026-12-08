@@ -27,8 +27,8 @@ Cada funcionalidad sigue este ciclo. No saltes pasos ni avances sin la revisión
 2. **Plan** (`plan.md`): cómo, qué ficheros, qué decisiones técnicas. → **revisión humana**
 3. **Tareas** (`tasks.md`): pasos pequeños y verificables, cada uno con su test.
 4. **Implementación**: tarea a tarea; marca cada una al cerrarla. Cada test lleva la etiqueta del AC que cubre (`# 001/AC-01`).
-5. **Revisión independiente** (ADR 0001): lanza el subagente `revisor` con la spec y la rama. Corrige los bloqueantes y vuelve a lanzarlo; si tras dos rondas sigue en NO APTO, para y pregunta al autor. No lo uses en specs ligeras salvo que el autor lo pida.
-6. **Verificación** (`verification.md`): qué test cubre cada AC, resultado de la revisión, comandos ejecutados y resultado. Después, estado "hecha" en `spec.md` y en el índice.
+5. **Revisión independiente** (ADR 0001): haz commit de todo y lanza el subagente `revisor` con la spec y la rama. Corrige los bloqueantes, haz commit y vuelve a lanzarlo; si tras dos rondas sigue en NO APTO, para y pregunta al autor. No lo uses en specs ligeras salvo que el autor lo pida.
+6. **Verificación** (`verification.md`): qué test cubre cada AC, resultado de la revisión, comandos ejecutados y resultado. Después, estado "hecha" en `spec.md` (o `spec-ligera.md`, según el formato) y en el índice.
 
 **Spec completa o ligera.** Cambios pequeños y acotados (un bug, un texto, un ajuste visual) usan `spec-ligera.md`: problema y AC, sin plan. Si tocan modelo de datos, contrato de API, una regla de negocio o más de una pantalla, spec completa.
 

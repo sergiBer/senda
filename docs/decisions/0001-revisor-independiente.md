@@ -12,7 +12,7 @@ Se valoró pasar a un equipo de agentes especializados con orquestador (spec-wri
 
 ## Decisión
 
-Se añade un único rol, el **revisor**, que se ejecuta como subagente al terminar la implementación de cada spec, antes de `verification.md`. Lee la spec, la constitución y el diff, y devuelve un veredicto APTO / NO APTO con hallazgos. No edita nada. El resto del flujo lo sigue llevando un solo agente.
+Se añade un único rol, el **revisor**, que se ejecuta como subagente al terminar la implementación de cada spec completa, antes de `verification.md`. En las specs ligeras no se usa salvo que el autor lo pida. Lee la spec, la constitución y el diff, y devuelve un veredicto APTO / NO APTO con hallazgos. No edita nada. El resto del flujo lo sigue llevando un solo agente.
 
 El rol se define una vez en `docs/ia/revisor.md`. `.claude/agents/revisor.md` y `.opencode/agents/revisor.md` solo lo registran en cada herramienta; en Codex se invoca con una sesión nueva.
 
