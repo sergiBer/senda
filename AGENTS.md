@@ -32,7 +32,7 @@ Cada funcionalidad sigue este ciclo. No saltes pasos ni avances sin la revisión
 
 **Spec completa o ligera.** Cambios pequeños y acotados (un bug, un texto, un ajuste visual) usan `spec-ligera.md`: problema y AC, sin plan. Si tocan modelo de datos, contrato de API, una regla de negocio o más de una pantalla, spec completa.
 
-**Ramas y PR.** Cada spec en su rama (`001-esqueleto`), creada desde `main`, y entra por pull request. `main` está protegida: no se fusiona sin el CI en verde. No hagas commits directos a `main`.
+**Ramas y PR.** Cada spec en su rama (`001-esqueleto`), creada desde `main`, y entra por pull request. `main` está protegida: no se fusiona sin el CI en verde. No hagas commits directos a `main`. CodeRabbit revisa cada PR (ADR 0002): antes de pedir la fusión, corrige sus comentarios o responde en el hilo por qué no.
 
 Al terminar una sesión de trabajo relevante, añade una entrada en `docs/ia/registro-uso-ia.md` (HAR-10): qué se pidió, qué se corrigió y dónde falló el agente.
 

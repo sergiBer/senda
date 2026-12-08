@@ -103,6 +103,8 @@ Lo que no estaba cubierto es otra cosa: el agente que escribe el código es tamb
 
 El papel se define en un único documento que las herramientas cargan como subagente, de modo que se mantiene la independencia de la herramienta. Cada revisión queda registrada en el informe de verificación, incluidos los fallos que la integración continua no habría detectado. Esos datos permitirán valorar, tras las primeras especificaciones, si el revisor compensa su coste.
 
+A esa revisión se suma una segunda en la propia *pull request*, hecha por **CodeRabbit**, un servicio de revisión automática de código. Comenta el cambio línea a línea en GitHub, con un modelo distinto del que programa y con analizadores propios de seguridad, y se le dan como criterio las mismas reglas del proyecto. Sus comentarios son consultivos: la fusión solo la bloquea la integración continua, porque sus reglas son objetivas. El agente tiene que atender cada comentario, corrigiéndolo o justificando por qué no, y el informe de verificación recoge qué encontró cada revisor, lo que permitirá comparar si los dos aportan o se solapan.
+
 ## Memoria del proyecto
 
 Como los agentes no recuerdan sesiones anteriores, la continuidad del trabajo depende de lo que queda escrito en el repositorio. Funciona como una memoria compartida por todos los agentes:

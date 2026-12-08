@@ -23,6 +23,10 @@ Subagente `revisor` (`docs/ia/revisor.md`, ADR 0001). Una fila por ronda.
 
 Hallazgos que el CI no habría detectado: <lista, o "ninguno">.
 
+## CodeRabbit
+
+Comentarios en el PR (ADR 0002): <cuántos, cuáles se corrigieron, cuáles se descartaron y por qué>. Coincidencias con el revisor independiente: <lista, o "ninguna">.
+
 ## Comandos ejecutados
 
 | Comando | Resultado |
